@@ -235,7 +235,7 @@ $('#edt').onclick=e=>{if(!E)return;const t=e.target.closest('[data-t]');if(t){t.
 $('#edice').onclick=()=>{$('#en').value=rs()};
 $('#ec').onclick=()=>$('#edt').classList.add('hide');
 $('#ey').onclick=()=>{const c=E.c,h=E.ch,n=$('#en').value.trim();if(n)c.name=pf(n);if('p' in h)c.p=h.p;if('days' in h){c.days=h.days;c.exp=h.days?Date.now()+h.days*864e5:0}if('gb' in h)c.gb=h.gb;if('dev' in h)c.dev=h.dev;if(E.t.u)c.id=crypto.randomUUID();if(E.t.z)c.used=0;c.link=build(c);save();render();$('#edt').classList.add('hide');toast('ذخیره شد ✓')};
-let qt;$('#q').oninput=()=>{clearTimeout(qt);qt=setTimeout(render,120)};
+let qt;$('#q').oninput=()=>{clearTimeout(qt);qt=setTimeout(renderList,120)};
 if(D.pw)show();else $('#auth').classList.remove('hide');$('#cps').onclick=()=>cp($('#subt').value);$('#dls').onclick=()=>dl('king-sub.txt',$('#subt').value);
 $('#cpall').onclick=()=>cp((D.cfgs||[]).filter(c=>c.on&&left(c)>0).map(c=>c.link).join('\n'));
 $('#chp').onclick=async()=>{const e=$('#serr'),n=$('#np').value;if(await hash($('#op').value)!==D.pw)return e.textContent='رمز فعلی اشتباه است';if(n.length<6)return e.textContent='رمز جدید کوتاه است';D.pw=await hash(n);save();e.textContent='';$('#op').value=$('#np').value='';toast('رمز تغییر کرد ✓')};
