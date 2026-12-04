@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KING PANEL</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#06060c;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.11);--tx:#f4f4fa;--mut:#9b9bb4;--g1:#ffd24d;--g2:#a855f7;--g3:#22d3ee;--ok:#34d399;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;overflow-x:hidden}
+.aur{position:fixed;inset:0;z-index:-1;overflow:hidden}.aur i{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.38;animation:fl 14s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:var(--g2);top:-120px;right:-80px}.aur i:nth-child(2){background:var(--g1);bottom:-160px;left:-100px;animation-delay:-5s;opacity:.25}.aur i:nth-child(3){background:var(--g3);top:40%;left:30%;opacity:.15;animation-delay:-9s}
+@keyframes fl{to{transform:translate(60px,50px) scale(1.2)}}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;max-width:820px;margin:auto}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,var(--g1),#ff8a4d,var(--g2),var(--g3));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.tg{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#2aabee,#229ed9);box-shadow:0 0 22px rgba(42,171,238,.6);transition:.25s}.tg:hover{transform:scale(1.1) rotate(-8deg)}
+main{max-width:820px;margin:auto;padding:0 14px 50px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:20px;backdrop-filter:blur(16px);margin-bottom:14px;box-shadow:0 12px 40px rgba(0,0,0,.45);animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+h2{margin:0 0 4px;font-size:19px}h3{margin:18px 0 8px;font-size:14px;color:var(--g1)}p.s{margin:0 0 14px;color:var(--mut);font-size:12.5px}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:rgba(0,0,0,.35);color:var(--tx);font:inherit;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+.btn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;font:inherit;font-weight:800;color:#15101f;cursor:pointer;background:linear-gradient(90deg,var(--g1),#ff9f43 50%,var(--g2));box-shadow:0 8px 28px rgba(168,85,247,.4);transition:.2s}
+.btn:active{transform:scale(.97)}.btn.sm{width:auto;margin:0;padding:8px 12px;font-size:12px;border-radius:11px;box-shadow:none}
+.btn.gh{background:rgba(255,255,255,.08);color:var(--tx);border:1px solid var(--bd)}.btn.rd{background:rgba(248,113,113,.18);color:var(--bad);border:1px solid rgba(248,113,113,.4)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proto{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proto div{padding:14px 10px;border-radius:16px;border:1px solid var(--bd);cursor:pointer;transition:.2s;background:rgba(0,0,0,.2)}
+.proto b{display:block;font-size:15px}.proto small{color:var(--mut);font-size:11px}
+.proto div.on,.chips div.on{background:linear-gradient(135deg,rgba(255,210,77,.22),rgba(168,85,247,.3));border-color:var(--g1);box-shadow:0 0 20px rgba(255,210,77,.22)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips div{padding:10px 15px;border-radius:99px;border:1px solid var(--bd);font-size:13px;font-weight:600;cursor:pointer;transition:.2s;background:rgba(0,0,0,.2)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:6px;margin-bottom:14px;background:rgba(12,12,22,.85);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:20px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;white-space:nowrap;padding:11px 14px;border:0;border-radius:14px;background:none;color:var(--mut);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,var(--g1),var(--g2));color:#15101f}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:600px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:16px 8px;border-radius:20px;background:var(--card);border:1px solid var(--bd);text-align:center}
+.stat b{font-size:26px;font-weight:900;display:block;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{font-size:11px;color:var(--mut)}
+.ring{display:flex;align-items:center;gap:18px}.ring svg{flex:none}.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.cfg{padding:14px;border:1px solid var(--bd);border-radius:18px;margin-top:10px;background:rgba(0,0,0,.25)}
+.cfg.off{opacity:.5}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top b{font-size:15px}
+.top small,.meta{color:var(--mut);font-size:11.5px}
+.badge{font-size:10px;padding:3px 9px;border-radius:99px;background:rgba(168,85,247,.28);margin-inline-start:6px}.badge.ok{background:rgba(52,211,153,.2);color:var(--ok)}.badge.x{background:rgba(248,113,113,.2);color:var(--bad)}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g3),var(--g2),var(--g1))}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+textarea{direction:ltr;font-family:monospace;font-size:11px;min-height:110px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.hide{display:none!important}
+.crown{font-size:56px;text-align:center;filter:drop-shadow(0 0 22px rgba(255,210,77,.75))}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#06240f;padding:10px 20px;border-radius:99px;font-weight:800;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+#modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+#modal .box{background:#12121f;border:1px solid var(--bd);border-radius:24px;padding:22px;text-align:center;max-width:320px;width:100%}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:16px;margin:14px 0}
+details{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:8px;background:rgba(0,0,0,.2)}summary{cursor:pointer;font-weight:700;font-size:13px}details p{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.9}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
+.card{position:relative}.card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,210,77,.7),transparent 35%,transparent 65%,rgba(168,85,247,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn{position:relative;overflow:hidden}.btn:not(.gh):not(.rd)::after{content:'';position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sw 3.5s infinite}@keyframes sw{to{left:140%}}
+.stat{transition:.25s;position:relative;overflow:hidden}.stat:hover{transform:translateY(-4px);border-color:var(--g2);box-shadow:0 10px 30px rgba(168,85,247,.3)}.stat b{font-size:30px}
+.cfg{transition:.25s}.cfg:hover{transform:translateY(-2px);border-color:rgba(255,210,77,.5);box-shadow:0 8px 28px rgba(255,210,77,.12)}
+.crown{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.hero{display:flex;align-items:center;gap:14px;padding:20px;margin-bottom:14px;border-radius:24px;border:1px solid rgba(255,210,77,.35);background:linear-gradient(120deg,rgba(255,210,77,.18),rgba(168,85,247,.25),rgba(34,211,238,.12));box-shadow:0 0 40px rgba(168,85,247,.25)}.hero b{font-size:18px;display:block}.hero small{color:var(--mut)}.hc{font-size:44px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,210,77,.8))}
+.lk{direction:ltr;font-family:monospace;font-size:10.5px;color:var(--g3);padding:9px 11px;margin-top:8px;border:1px dashed rgba(34,211,238,.45);border-radius:11px;background:rgba(34,211,238,.06);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tabs button{transition:.25s}.tabs button.on{box-shadow:0 0 18px rgba(255,210,77,.45)}.logo{filter:drop-shadow(0 0 12px rgba(168,85,247,.6))}
+*,*::before,*::after{animation:none!important}
+.aur i{filter:none;opacity:1;width:520px;height:520px}.aur i:nth-child(1){background:radial-gradient(circle,rgba(168,85,247,.38),transparent 70%)}.aur i:nth-child(2){background:radial-gradient(circle,rgba(255,210,77,.22),transparent 70%)}.aur i:nth-child(3){background:radial-gradient(circle,rgba(34,211,238,.14),transparent 70%)}
+.card,.tabs,#modal{backdrop-filter:none;-webkit-backdrop-filter:none}.card{background:rgba(22,22,38,.88)}.tabs{background:rgba(14,14,26,.96)}#modal{background:rgba(0,0,0,.85)}
+.btn::after{display:none!important}.cfg{content-visibility:auto;contain-intrinsic-size:auto 160px}
+button,.chips div,.proto div{touch-action:manipulation}.card,.cfg,.stat{will-change:auto}
+:root{--bg:#05040f;--g1:#ffd23f;--g2:#8b5cf6;--g3:#00e5ff;--tx:#fff;--mut:#aeabd0;--ok:#2dffb0;--bad:#ff5d7a;--pk:#ff3d9a;--bd:rgba(255,255,255,.14)}
+.aur i:nth-child(1){background:radial-gradient(circle,rgba(139,92,246,.55),transparent 70%)}.aur i:nth-child(2){background:radial-gradient(circle,rgba(255,61,154,.32),transparent 70%)}.aur i:nth-child(3){background:radial-gradient(circle,rgba(0,229,255,.22),transparent 70%)}
+.card{background:linear-gradient(160deg,rgba(44,32,78,.92),rgba(15,13,32,.94))}.card::before{background:linear-gradient(135deg,rgba(255,210,63,.85),transparent 35%,transparent 62%,rgba(255,61,154,.9))}
+.logo{background:linear-gradient(90deg,#ffd23f,#ff3d9a,#8b5cf6,#00e5ff);-webkit-background-clip:text;background-clip:text;background-size:100%}
+.btn:not(.gh):not(.rd){background:linear-gradient(90deg,#ffd23f,#ff8a3d 45%,#ff3d9a 78%,#8b5cf6);box-shadow:0 8px 30px rgba(255,61,154,.5)}
+.tabs button.on{background:linear-gradient(90deg,#ffd23f,#ff3d9a);box-shadow:0 0 24px rgba(255,61,154,.6)}
+.stat b{background:linear-gradient(90deg,#00e5ff,#8b5cf6,#ff3d9a);-webkit-background-clip:text;background-clip:text}
+.proto div.on,.chips div.on{background:linear-gradient(135deg,rgba(255,210,63,.3),rgba(255,61,154,.32));border-color:#ffd23f;box-shadow:0 0 24px rgba(255,210,63,.38)}
+.hero{background:linear-gradient(120deg,rgba(255,210,63,.26),rgba(255,61,154,.3),rgba(0,229,255,.2));border-color:rgba(255,210,63,.55);box-shadow:0 0 46px rgba(255,61,154,.32)}
+.bar i{background:linear-gradient(90deg,#00e5ff,#8b5cf6,#ff3d9a)}input:focus,textarea:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.28)}
+.stat:hover,.cfg:hover{border-color:#ff3d9a;box-shadow:0 10px 30px rgba(255,61,154,.3)}
+</style>
+</head>
+<body>
+<div class="aur"><i></i><i></i><i></i></div>
+<header><div class="logo">👑 KING PANEL</div>
+<a class="tg" href="https://t.me/kingpannel758" target="_blank" rel="noopener" aria-label="Telegram"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M22 3 2 11l6 2.300L10 20l3.200-4 5.300 4z"/></svg></a></header>
+<main>
+<section id="auth" class="card hide">
+  <div class="crown">👑</div><h2 style="text-align:center">تعیین رمز عبور</h2>
+  <p class="s" style="text-align:center">فقط یک بار؛ دفعات بعد مستقیم وارد پنل می‌شوید.</p>
+  <label>رمز جدید</label><input id="p1" type="password" autocomplete="new-password">
+  <label>تکرار رمز جدید</label><input id="p2" type="password" autocomplete="new-password">
+  <div class="err" id="aerr"></div><button class="btn" id="setpw">ورود به پنل</button>
+</section>
+<section id="app" class="hide">
+<div class="tabs" id="tabs"><button data-t="dash" class="on">🏠 داشبورد</button><button data-t="new">✨ ساخت</button><button data-t="list">📦 کانفیگ‌ها</button><button data-t="set">⚙️ تنظیمات</button></div>
+
+<div id="dash"><div class="hero"><div class="hc">👑</div><div><b>خوش آمدید، King</b><small>پنل اختصاصی شما آماده و فعال است</small></div></div><div class="grid4"><div class="stat"><b id="s1">0</b><span>کل کانفیگ</span></div><div class="stat"><b id="s2">0</b><span>فعال</span></div><div class="stat"><b id="s3">0</b><span>منقضی</span></div><div class="stat"><b id="s4">0</b><span>حجم کل (GB)</span></div></div>
+<div class="card"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" stroke="rgba(255,255,255,.1)"/><circle id="rg" cx="60" cy="60" r="48" stroke="url(#gr)" stroke-dasharray="0 302" transform="rotate(-90 60 60)" style="transition:1s"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#ffd24d"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" fill="#fff" font-size="24" font-weight="900" id="rt">0%</text></svg>
+<div><h2>وضعیت اکانت</h2><p class="s">درصد کانفیگ‌های فعال</p><button class="btn sm" onclick="go('new')">+ کانفیگ جدید</button></div></div></div>
+<div class="card"><h2>⏳ به‌زودی منقضی می‌شوند</h2><div id="soon"></div></div></div>
+
+<div id="new" class="card hide"><h2>ساخت کانفیگ</h2><p class="s">فقط انتخاب کنید؛ تنظیمات سرور خودکار است</p>
+<div class="proto" id="proto"><div data-v="vless" class="on"><b>VLESS</b><small>سریع و سبک</small></div><div data-v="vmess"><b>VMess</b><small>سازگار با همه</small></div><div data-v="trojan"><b>Trojan</b><small>پنهان‌کار</small></div><div data-v="vlesshu"><b>VLESS HU</b><small>HTTPUpgrade</small></div></div>
+<label>نام دلخواه</label><div class="row" style="grid-template-columns:1fr auto"><input id="name" placeholder="مثلاً Ali"><button class="btn sm gh" id="dice">🎲</button></div>
+<label>مدت اعتبار</label><div class="chips" data-k="days"><div data-v="7">۷ روز</div><div data-v="30" class="on">۳۰ روز</div><div data-v="60">۶۰ روز</div><div data-v="90">۹۰ روز</div><div data-v="365">یک سال</div><div data-v="0">♾ نامحدود</div></div>
+<label>حجم</label><div class="chips" data-k="gb"><div data-v="10">۱۰ GB</div><div data-v="50">۵۰ GB</div><div data-v="100">۱۰۰ GB</div><div data-v="0" class="on">نامحدود</div></div>
+<label>تعداد دستگاه هم‌زمان</label><div class="chips" data-k="dev"><div data-v="1" class="on">۱</div><div data-v="2">۲</div><div data-v="3">۳</div><div data-v="5">۵</div><div data-v="0">♾ نامحدود</div></div>
+
+<button class="btn" id="gen">ساخت کانفیگ 👑</button></div>
+
+<div id="list" class="card hide"><h2>کانفیگ‌های من</h2><input id="q" placeholder="🔍 جستجو..." style="margin-top:10px"><div id="items"></div></div>
+
+<div id="sub" class="hide"><div class="grid4" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><b id="u1">0</b><span>کانفیگ داخل ساب</span></div><div class="stat"><b id="u2">0</b><span>مجموع حجم</span></div></div>
+<div class="card"><h2>🔗 Subscription</h2><p class="s">فقط کانفیگ‌های فعال | Base64</p><textarea id="subt" readonly></textarea>
+<div class="row"><button class="btn" id="cps">کپی ساب</button><button class="btn gh" id="dls">دانلود</button></div><button class="btn gh" id="cpall">کپی لینک‌ها (متن ساده)</button>
+<h3>راهنمای اتصال</h3><details><summary>🤖 اندروید</summary><p>v2rayNG یا Hiddify را نصب کنید ← + ← Import config from clipboard.</p></details><details><summary>🍎 آیفون</summary><p>Streisand یا V2Box ← افزودن از کلیپ‌بورد.</p></details><details><summary>💻 ویندوز / مک</summary><p>Hiddify Next یا v2rayN ← Paste from clipboard.</p></details></div></div>
+
+<div id="set" class="card hide"><h2>تنظیمات</h2><h3>تغییر رمز</h3><input id="op" type="password" placeholder="رمز فعلی"><input id="np" type="password" placeholder="رمز جدید (حداقل ۶ کاراکتر)" style="margin-top:8px"><div class="err" id="serr"></div><button class="btn" id="chp">تغییر رمز</button>
+
+<h3>منطقه خطر</h3><button class="btn rd" id="rst" style="margin:0">حذف همه کانفیگ‌ها</button></div>
+</section></main>
+<div id="toast"></div><div id="edt" class="hide" style="position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px"><div style="background:#12121f;border:1px solid var(--bd);border-radius:24px;padding:20px;max-width:380px;width:100%;max-height:92vh;overflow:auto"><b>✏️ ویرایش کانفیگ</b><label>نام دلخواه</label><div class="row" style="grid-template-columns:1fr auto"><input id="en" placeholder="Ali"><button class="btn sm gh" id="edice">🎲</button></div><div id="ebody" style="margin-top:14px"></div><label>گزینه‌ها</label><div class="chips"><div data-t="u">🔄 UUID جدید</div><div data-t="z">♻️ صفر کردن مصرف</div></div><div class="row" style="margin-top:16px"><button class="btn sm gh" id="ec" style="width:100%">انصراف</button><button class="btn sm" id="ey" style="width:100%">ذخیره</button></div></div></div><div id="dlg" class="hide" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:20px"><div style="background:#12121f;border:1px solid var(--bd);border-radius:24px;padding:22px;max-width:320px;width:100%;text-align:center"><b id="dm"></b><input id="di" class="hide" style="margin-top:12px"><div class="row" style="margin-top:14px"><button class="btn sm gh" id="dn" style="width:100%">انصراف</button><button class="btn sm" id="dy" style="width:100%">تأیید</button></div></div></div><div id="modal" class="hide"><div class="box"><b id="mt"></b><br><div id="qr"></div><button class="btn sm" id="mc" style="width:100%">بستن</button></div></div>
+<script>
+/* اتصال (Railway): آدرس سرور و host/sni هر دو دامنه‌ی Railway خودِ همین پنل‌اند و خودکار از آدرس صفحه گرفته می‌شوند */
+const HOST=/\.up\.railway\.app$/.test(location.hostname)?location.hostname:'pannel-black.up.railway.app';
+const RW={addr:HOST,port:443,paths:{vless:'/vl',vmess:'/in2',trojan:'/tr',vlesshu:'/hu'}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const U=new URLSearchParams(location.search).get('u')||'demo',K='kp2:'+U;
+let D={};try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let _st=0;const flush=()=>{clearTimeout(_st);_st=0;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}},save=()=>{if(!_st)_st=setTimeout(flush,250)};addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(U+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(U+s)}}
+function ask(m,v){return new Promise(r=>{$('#dm').textContent=m;const i=$('#di');i.classList.toggle('hide',v===undefined);i.value=v||'';$('#dlg').classList.remove('hide');const f=x=>{$('#dlg').classList.add('hide');$('#dy').onclick=$('#dn').onclick=null;r(x)};$('#dy').onclick=()=>f(v===undefined?true:i.value);$('#dn').onclick=()=>f(v===undefined?false:null)})}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1700)}
+async function cp(t){try{await navigator.clipboard.writeText(t)}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const k=document.execCommand('copy');a.remove();if(!k)throw 0}catch(x){return toast('کپی ناموفق')}}toast('کپی شد ✓')}
+function dl(name,txt){const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download=name;a.click()}
+function show(){$('#auth').classList.add('hide');$('#app').classList.remove('hide');D.cfgs=D.cfgs||[];render()}
+
+$('#setpw').onclick=async()=>{const a=$('#p1').value,e=$('#aerr');if(a.length<6)return e.textContent='رمز باید حداقل ۶ کاراکتر باشد';if(a!==$('#p2').value)return e.textContent='رمزها یکسان نیستند';D.pw=await hash(a);D.cfgs=[];save();show()};
+function go(t){['dash','new','list','sub','set'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
+$$('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+const S={p:'vless',days:30,gb:0,dev:1,srv:0};
+
+$$('.chips').forEach(c=>c.onclick=e=>{const d=e.target.closest('[data-v]');if(!d)return;S[c.dataset.k]=+d.dataset.v;[...c.children].forEach(x=>x.classList.toggle('on',x===d))});
+$('#proto').onclick=e=>{const d=e.target.closest('[data-v]');if(!d)return;S.p=d.dataset.v;[...$('#proto').children].forEach(x=>x.classList.toggle('on',x===d))};
+function rs(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz';let r='';for(let i=0;i<5;i++)r+=a[Math.random()*a.length|0];return r}
+const pf=n=>'KING | '+n.replace(/^KING \| /i,'');
+$('#dice').onclick=()=>{$('#name').value=rs()};
+function build(c){const path=RW.paths[c.p],nm=c.name;
+ if(c.p==='vmess')return'vmess://'+btoa(unescape(encodeURIComponent(JSON.stringify({v:'2',ps:nm,add:RW.addr,port:String(RW.port),id:c.id,aid:'0',scy:'auto',net:'ws',type:'none',host:HOST,path,tls:'tls',sni:HOST,alpn:'http/1.1',fp:'android',insecure:'0',pcs:'',vcn:''}))));
+ const q=new URLSearchParams({path,security:'tls',alpn:'http/1.1',insecure:'0',host:HOST,fp:'android',type:c.p==='vlesshu'?'httpupgrade':'ws',allowInsecure:'0',sni:HOST});
+ if(c.p!=='trojan')q.set('encryption','none');
+ return(c.p==='trojan'?'trojan':'vless')+`://${c.id}@${RW.addr}:${RW.port}?${q}#${encodeURIComponent(nm)}`}
+$('#gen').onclick=()=>{const c={...S,id:crypto.randomUUID(),name:pf($('#name').value.trim()||rs()),t:Date.now(),on:true,used:0};c.exp=c.days?c.t+c.days*864e5:0;c.link=build(c);D.cfgs.unshift(c);save();toast('کانفیگ ساخته شد 👑');$('#name').value='';go('list')};
+function loadQR(cb){if(window.QRCode)return cb();const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';t.onload=cb;t.onerror=cb;document.head.appendChild(t)}
+function qr(c){$('#mt').textContent=c.name;$('#qr').innerHTML='';$('#modal').classList.remove('hide');loadQR(()=>{try{new QRCode($('#qr'),{text:c.link,width:220,height:220})}catch(e){$('#qr').textContent='QR در دسترس نیست'}})}
+$('#mc').onclick=()=>$('#modal').classList.add('hide');
+const PN={vless:'VLESS',vmess:'VMess',trojan:'Trojan',vlesshu:'VLESS HU'},left=c=>c.exp?Math.ceil((c.exp-Date.now())/864e5):Infinity,SC=new Map(),subOf=c=>{let v=SC.get(c.link);if(!v){v=btoa(unescape(encodeURIComponent(c.link)));SC.set(c.link,v)}return v};
+let VIS=[],E=null;
+function renderDash(){const L=D.cfgs||[],A=L.filter(c=>c.on&&left(c)>0),pc=L.length?Math.round(A.length/L.length*100):0;
+ $('#s1').textContent=L.length;$('#s2').textContent=A.length;$('#s3').textContent=L.filter(c=>left(c)<=0).length;$('#s4').textContent=L.reduce((a,c)=>a+c.gb,0)||'∞';
+ $('#rg').setAttribute('stroke-dasharray',`${302*pc/100} 302`);$('#rt').textContent=pc+'%';
+ const sn=A.filter(c=>c.exp).sort((a,b)=>a.exp-b.exp).slice(0,3);$('#soon').innerHTML=sn.length?sn.map(c=>`<div class="cfg"><div class="top"><b>${esc(c.name)}</b><small>${left(c)} روز</small></div></div>`).join(''):'<p class="s" style="margin-top:10px">موردی نیست.</p>'}
+function renderList(){const q=$('#q').value.toLowerCase();VIS=(D.cfgs||[]).filter(c=>c.name.toLowerCase().includes(q));
+ $('#items').innerHTML=VIS.length?VIS.map((c,i)=>{const l=left(c),pct=c.exp?Math.max(0,Math.min(100,l/c.days*100)):100;
+  return`<div class="cfg${c.on?'':' off'}" data-i="${i}"><div class="top"><b>${esc(c.name)}<span class="badge">${PN[c.p]}</span></b><span class="badge ${l>0&&c.on?'ok':'x'}">${l<=0?'منقضی':c.on?'فعال':'غیرفعال'}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${l===Infinity?'♾ بدون انقضا':l>0?l+' روز مانده':'پایان یافته'} • مصرف ${c.used||0}/${c.gb?c.gb+' GB':'♾'} • ${c.dev?c.dev+' دستگاه':'♾ دستگاه'}</div><div class="lk" title="کپی لینک ساب">${esc(subOf(c).slice(0,48))}…</div><div class="acts"><button class="btn sm" data-a="qr">QR</button><button class="btn sm gh" data-a="cp">کپی کانفیگ</button><button class="btn sm gh" data-a="sub">🔗 لینک ساب</button><button class="btn sm gh" data-a="ed">✏️ ویرایش</button><button class="btn sm gh" data-a="rn">♻️ تمدید</button><button class="btn sm gh" data-a="tg">${c.on?'⏸ غیرفعال':'▶ فعال'}</button><button class="btn sm rd" data-a="rm">🗑 حذف</button></div></div>`}).join(''):'<p class="s" style="margin-top:14px">'+((D.cfgs||[]).length?'موردی پیدا نشد.':'هنوز کانفیگی نساخته‌اید.')+'</p>'}
+function render(){if(!$('#dash').classList.contains('hide'))renderDash();if(!$('#list').classList.contains('hide'))renderList()}
+$('#items').onclick=e=>{const bt=e.target.closest('button,.lk'),cf=bt&&bt.closest('.cfg'),c=cf&&VIS[+cf.dataset.i];if(!c)return;const a=bt.dataset.a||'sub';
+ if(a==='qr')qr(c);else if(a==='cp')cp(c.link);else if(a==='sub')cp(subOf(c));else if(a==='ed')openEdit(c);
+ else if(a==='rn'){const n=Date.now(),d=c.days||30;if(c.exp){if(c.exp<n){c.exp=n+d*864e5;c.days=d}else{c.exp+=d*864e5;c.days+=d}}c.used=0;save();render();toast('تمدید شد و مصرف صفر شد ✓')}
+ else if(a==='tg'){c.on=!c.on;save();render()}
+ else if(a==='rm'){D.cfgs.splice(D.cfgs.indexOf(c),1);save();render();toast('حذف شد ✓')}};
+function openEdit(c){E={c,ch:{},t:{}};const b=$('#ebody');
+ if(!b.children.length)['#proto','.chips[data-k=days]','.chips[data-k=gb]','.chips[data-k=dev]'].forEach(q=>{const o=$('#new '+q),n=o.cloneNode(true);n.removeAttribute('id');if(q==='#proto')n.dataset.k='p';else{const lb=o.previousElementSibling;if(lb&&lb.tagName==='LABEL')b.appendChild(lb.cloneNode(true))}b.appendChild(n)});
+ $('#en').value=c.name.replace(/^KING \| /,'');
+ const mark=(k,v)=>[...b.querySelector('[data-k="'+k+'"]').children].forEach(x=>x.classList.toggle('on',x.dataset.v===String(v)));
+ mark('p',c.p);mark('days',c.exp?c.days:0);mark('gb',c.gb);mark('dev',c.dev);
+ $$('#edt [data-t]').forEach(x=>x.classList.remove('on'));$('#edt').classList.remove('hide')}
+$('#edt').onclick=e=>{if(!E)return;const t=e.target.closest('[data-t]');if(t){t.classList.toggle('on');E.t[t.dataset.t]=t.classList.contains('on');return}
+ const d=e.target.closest('[data-v]');if(!d)return;const g=d.parentElement,k=g.dataset.k;if(!k)return;E.ch[k]=k==='p'?d.dataset.v:+d.dataset.v;[...g.children].forEach(x=>x.classList.toggle('on',x===d))};
+$('#edice').onclick=()=>{$('#en').value=rs()};
+$('#ec').onclick=()=>$('#edt').classList.add('hide');
+$('#ey').onclick=()=>{const c=E.c,h=E.ch,n=$('#en').value.trim();if(n)c.name=pf(n);if('p' in h)c.p=h.p;if('days' in h){c.days=h.days;c.exp=h.days?Date.now()+h.days*864e5:0}if('gb' in h)c.gb=h.gb;if('dev' in h)c.dev=h.dev;if(E.t.u)c.id=crypto.randomUUID();if(E.t.z)c.used=0;c.link=build(c);save();render();$('#edt').classList.add('hide');toast('ذخیره شد ✓')};
+let qt;$('#q').oninput=()=>{clearTimeout(qt);qt=setTimeout(render,120)};
+if(D.pw)show();else $('#auth').classList.remove('hide');$('#cps').onclick=()=>cp($('#subt').value);$('#dls').onclick=()=>dl('king-sub.txt',$('#subt').value);
+$('#cpall').onclick=()=>cp((D.cfgs||[]).filter(c=>c.on&&left(c)>0).map(c=>c.link).join('\n'));
+$('#chp').onclick=async()=>{const e=$('#serr'),n=$('#np').value;if(await hash($('#op').value)!==D.pw)return e.textContent='رمز فعلی اشتباه است';if(n.length<6)return e.textContent='رمز جدید کوتاه است';D.pw=await hash(n);save();e.textContent='';$('#op').value=$('#np').value='';toast('رمز تغییر کرد ✓')};
+
+
+
+$('#rst').onclick=async()=>{if(await ask('همه کانفیگ‌ها حذف شود؟')){D.cfgs=[];save();render()}};
+</script>
+</body>
+</html>
