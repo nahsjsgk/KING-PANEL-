@@ -1,57 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><script data-tmly-media-guard="1">(function(){"use strict";
-var T=window.__tmly||(window.__tmly=(function(){
-var o={},n=String(window.name||"");
-if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
-var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
-return o})());
-if(T.presentation!=="preview"){return}
-var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
-var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
-var gestured=false;
-["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
-document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
-function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
-function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
-function harden(el){
-el.autoplay=false;el.removeAttribute("autoplay");
-if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
-if(muted){el.muted=true}
-if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
-var play=HTMLMediaElement.prototype.play;
-HTMLMediaElement.prototype.play=function(){
-if(!gestured){announcePaused(this);
-return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
-if(muted){remember(false);this.muted=false}
-return play.apply(this,arguments)};
-var acProtos=[];
-function guardAC(n){
-var N=window[n];if(!N||!N.prototype){return}
-if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
-var res=N.prototype.resume;
-if(typeof res==="function"){N.prototype.resume=function(){
-if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
-if(muted){remember(false)}
-return res.apply(this,arguments)}}}
-var W=function(o){var c=arguments.length?new N(o):new N();
-if(!gestured){try{c.suspend()}catch(e){}}return c};
-W.prototype=N.prototype;try{window[n]=W}catch(e){}}
-guardAC("AudioContext");guardAC("webkitAudioContext");
-document.addEventListener("play",function(e){
-var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
-document.addEventListener("pause",function(e){
-if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
-document.addEventListener("volumechange",function(e){
-var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
-function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
-for(var i=0;i<l.length;i++){harden(l[i])}}}
-new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
-for(var j=0;j<a.length;j++){var n=a[j];
-if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
-.observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener("DOMContentLoaded",function(){sweep(document)});
-sweep(document)})();</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KING PANEL</title>
@@ -169,61 +118,51 @@ button,.chips div,.proto div{touch-action:manipulation}.card,.cfg,.stat{will-cha
 <div class="row"><button class="btn" id="cps">کپی ساب</button><button class="btn gh" id="dls">دانلود</button></div><button class="btn gh" id="cpall">کپی لینک‌ها (متن ساده)</button>
 <h3>راهنمای اتصال</h3><details><summary>🤖 اندروید</summary><p>v2rayNG یا Hiddify را نصب کنید ← + ← Import config from clipboard.</p></details><details><summary>🍎 آیفون</summary><p>Streisand یا V2Box ← افزودن از کلیپ‌بورد.</p></details><details><summary>💻 ویندوز / مک</summary><p>Hiddify Next یا v2rayN ← Paste from clipboard.</p></details></div></div>
 
-<div id="set" class="card hide"><h2>تنظیمات</h2><h3>تغییر رمز</h3><input id="op" type="password" placeholder="رمز فعلی"><input id="np" type="password" placeholder="رمز جدید (حداقل ۶ کاراکتر)" style="margin-top:8px"><div class="err" id="serr"></div><button class="btn" id="chp">تغییر رمز</button>
+<div id="set" class="card hide"><h2>تنظیمات</h2><h3>لینک ساب کل (همه کانفیگ‌های فعال)</h3><div class="lk" id="mst" style="margin-top:0"></div><button class="btn gh" id="cpm" style="margin-top:10px">کپی لینک ساب کل</button><p class="s" id="xs" style="margin-top:10px"></p><h3>تغییر رمز</h3><input id="op" type="password" placeholder="رمز فعلی"><input id="np" type="password" placeholder="رمز جدید (حداقل ۶ کاراکتر)" style="margin-top:8px"><div class="err" id="serr"></div><button class="btn" id="chp">تغییر رمز</button>
 
 <h3>منطقه خطر</h3><button class="btn rd" id="rst" style="margin:0">حذف همه کانفیگ‌ها</button></div>
 </section></main>
 <div id="toast"></div><div id="edt" class="hide" style="position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px"><div style="background:#12121f;border:1px solid var(--bd);border-radius:24px;padding:20px;max-width:380px;width:100%;max-height:92vh;overflow:auto"><b>✏️ ویرایش کانفیگ</b><label>نام دلخواه</label><div class="row" style="grid-template-columns:1fr auto"><input id="en" placeholder="Ali"><button class="btn sm gh" id="edice">🎲</button></div><div id="ebody" style="margin-top:14px"></div><label>گزینه‌ها</label><div class="chips"><div data-t="u">🔄 UUID جدید</div><div data-t="z">♻️ صفر کردن مصرف</div></div><div class="row" style="margin-top:16px"><button class="btn sm gh" id="ec" style="width:100%">انصراف</button><button class="btn sm" id="ey" style="width:100%">ذخیره</button></div></div></div><div id="dlg" class="hide" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:20px"><div style="background:#12121f;border:1px solid var(--bd);border-radius:24px;padding:22px;max-width:320px;width:100%;text-align:center"><b id="dm"></b><input id="di" class="hide" style="margin-top:12px"><div class="row" style="margin-top:14px"><button class="btn sm gh" id="dn" style="width:100%">انصراف</button><button class="btn sm" id="dy" style="width:100%">تأیید</button></div></div></div><div id="modal" class="hide"><div class="box"><b id="mt"></b><br><div id="qr"></div><button class="btn sm" id="mc" style="width:100%">بستن</button></div></div>
 <script>
-/* اتصال (Railway): آدرس سرور و host/sni هر دو دامنه‌ی Railway خودِ همین پنل‌اند و خودکار از آدرس صفحه گرفته می‌شوند */
-const HOST=location.hostname||'localhost';
-const RW={addr:HOST,port:443,paths:{vless:'/vl',vmess:'/in2',trojan:'/tr',vlesshu:'/hu'}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const U=new URLSearchParams(location.search).get('u')||'demo',K='kp2:'+U;
-let D={};try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-let _st=0;const flush=()=>{clearTimeout(_st);_st=0;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}},save=()=>{if(!_st)_st=setTimeout(flush,250)};addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(U+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(U+s)}}
+let D={cfgs:[],master:'',xray:''},MODE='setup';
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,credentials:'same-origin'});let j={};try{j=await r.json()}catch(e){}if(!r.ok){if(r.status===401&&j.error==='auth')location.reload();throw new Error(j.error||('خطا '+r.status))}return j}
 function ask(m,v){return new Promise(r=>{$('#dm').textContent=m;const i=$('#di');i.classList.toggle('hide',v===undefined);i.value=v||'';$('#dlg').classList.remove('hide');const f=x=>{$('#dlg').classList.add('hide');$('#dy').onclick=$('#dn').onclick=null;r(x)};$('#dy').onclick=()=>f(v===undefined?true:i.value);$('#dn').onclick=()=>f(v===undefined?false:null)})}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1700)}
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const k=document.execCommand('copy');a.remove();if(!k)throw 0}catch(x){return toast('کپی ناموفق')}}toast('کپی شد ✓')}
-function dl(name,txt){const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download=name;a.click()}
-function show(){$('#auth').classList.add('hide');$('#app').classList.remove('hide');D.cfgs=D.cfgs||[];render()}
-
-$('#setpw').onclick=async()=>{const a=$('#p1').value,e=$('#aerr');if(a.length<6)return e.textContent='رمز باید حداقل ۶ کاراکتر باشد';if(a!==$('#p2').value)return e.textContent='رمزها یکسان نیستند';D.pw=await hash(a);D.cfgs=[];save();show()};
+function authMode(m){MODE=m;const s=m==='setup';$('#auth').classList.remove('hide');$('#auth h2').textContent=s?'تعیین رمز عبور':'ورود به پنل';$('#auth p.s').textContent=s?'فقط یک بار؛ بعد از آن در همین مرورگر مستقیم وارد می‌شوید.':'رمز پنل را وارد کنید.';$('#p1').previousElementSibling.textContent=s?'رمز جدید':'رمز عبور';$('#p2').previousElementSibling.classList.toggle('hide',!s);$('#p2').classList.toggle('hide',!s);$('#setpw').textContent=s?'ورود به پنل':'ورود'}
+function info(s){D.master=s.master||D.master;D.xray=s.xray;$('#mst').textContent=D.master;$('#xs').textContent=s.xray==='ok'?'✅ Xray فعال است':'⚠️ '+s.xray}
+async function enter(){const [c,s]=await Promise.all([api('GET','/api/configs'),api('GET','/api/state')]);D.cfgs=c.cfgs;info(s);$('#auth').classList.add('hide');$('#app').classList.remove('hide');render()}
+async function boot(){try{const s=await api('GET','/api/state');if(!s.setup)authMode('setup');else if(!s.authed)authMode('login');else await enter()}catch(e){authMode('login');$('#aerr').textContent='اتصال به سرور برقرار نشد'}}
+$('#setpw').onclick=async()=>{const a=$('#p1').value,e=$('#aerr');e.textContent='';try{if(MODE==='setup'){if(a.length<6)return e.textContent='رمز باید حداقل ۶ کاراکتر باشد';if(a!==$('#p2').value)return e.textContent='رمزها یکسان نیستند';await api('POST','/api/setup',{pw:a})}else await api('POST','/api/login',{pw:a});await enter()}catch(x){e.textContent=x.message}};
 function go(t){['dash','new','list','sub','set'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
 $$('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
-const S={p:'vless',days:30,gb:0,dev:1,srv:0};
-
+const S={p:'vless',days:30,gb:0,dev:1};
 $$('.chips').forEach(c=>c.onclick=e=>{const d=e.target.closest('[data-v]');if(!d)return;S[c.dataset.k]=+d.dataset.v;[...c.children].forEach(x=>x.classList.toggle('on',x===d))});
 $('#proto').onclick=e=>{const d=e.target.closest('[data-v]');if(!d)return;S.p=d.dataset.v;[...$('#proto').children].forEach(x=>x.classList.toggle('on',x===d))};
 function rs(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz';let r='';for(let i=0;i<5;i++)r+=a[Math.random()*a.length|0];return r}
-const pf=n=>'KING | '+n.replace(/^KING \| /i,'');
 $('#dice').onclick=()=>{$('#name').value=rs()};
-function build(c){const path=RW.paths[c.p],nm=c.name;
- if(c.p==='vmess')return'vmess://'+btoa(unescape(encodeURIComponent(JSON.stringify({v:'2',ps:nm,add:RW.addr,port:String(RW.port),id:c.id,aid:'0',scy:'auto',net:'ws',type:'none',host:HOST,path,tls:'tls',sni:HOST,alpn:'http/1.1',fp:'android',insecure:'0',pcs:'',vcn:''}))));
- const q=new URLSearchParams({path,security:'tls',alpn:'http/1.1',insecure:'0',host:HOST,fp:'android',type:c.p==='vlesshu'?'httpupgrade':'ws',allowInsecure:'0',sni:HOST});
- if(c.p!=='trojan')q.set('encryption','none');
- return(c.p==='trojan'?'trojan':'vless')+`://${c.id}@${RW.addr}:${RW.port}?${q}#${encodeURIComponent(nm)}`}
-$('#gen').onclick=()=>{const c={...S,id:crypto.randomUUID(),name:pf($('#name').value.trim()||rs()),t:Date.now(),on:true,used:0};c.exp=c.days?c.t+c.days*864e5:0;c.link=build(c);D.cfgs.unshift(c);save();toast('کانفیگ ساخته شد 👑');$('#name').value='';go('list')};
+$('#gen').onclick=async()=>{const b=$('#gen');b.disabled=true;try{const r=await api('POST','/api/configs',{p:S.p,days:S.days,gb:S.gb,dev:S.dev,name:$('#name').value.trim()||rs()});D.cfgs=r.cfgs;toast('کانفیگ ساخته شد 👑');$('#name').value='';go('list')}catch(e){toast(e.message)}b.disabled=false};
 function loadQR(cb){if(window.QRCode)return cb();const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';t.onload=cb;t.onerror=cb;document.head.appendChild(t)}
 function qr(c){$('#mt').textContent=c.name;$('#qr').innerHTML='';$('#modal').classList.remove('hide');loadQR(()=>{try{new QRCode($('#qr'),{text:c.link,width:220,height:220})}catch(e){$('#qr').textContent='QR در دسترس نیست'}})}
 $('#mc').onclick=()=>$('#modal').classList.add('hide');
-const PN={vless:'VLESS',vmess:'VMess',trojan:'Trojan',vlesshu:'VLESS HU'},left=c=>c.exp?Math.ceil((c.exp-Date.now())/864e5):Infinity,SC=new Map(),subOf=c=>{let v=SC.get(c.link);if(!v){v=btoa(unescape(encodeURIComponent(c.link)));SC.set(c.link,v)}return v};
+const PN={vless:'VLESS',vmess:'VMess',trojan:'Trojan',vlesshu:'VLESS HU'},left=c=>c.exp?Math.ceil((c.exp-Date.now())/864e5):Infinity;
 let VIS=[],E=null;
-function renderDash(){const L=D.cfgs||[],A=L.filter(c=>c.on&&left(c)>0),pc=L.length?Math.round(A.length/L.length*100):0;
+function renderDash(){const L=D.cfgs,A=L.filter(c=>c.on&&left(c)>0),pc=L.length?Math.round(A.length/L.length*100):0;
  $('#s1').textContent=L.length;$('#s2').textContent=A.length;$('#s3').textContent=L.filter(c=>left(c)<=0).length;$('#s4').textContent=L.reduce((a,c)=>a+c.gb,0)||'∞';
  $('#rg').setAttribute('stroke-dasharray',`${302*pc/100} 302`);$('#rt').textContent=pc+'%';
  const sn=A.filter(c=>c.exp).sort((a,b)=>a.exp-b.exp).slice(0,3);$('#soon').innerHTML=sn.length?sn.map(c=>`<div class="cfg"><div class="top"><b>${esc(c.name)}</b><small>${left(c)} روز</small></div></div>`).join(''):'<p class="s" style="margin-top:10px">موردی نیست.</p>'}
-function renderList(){const q=$('#q').value.toLowerCase();VIS=(D.cfgs||[]).filter(c=>c.name.toLowerCase().includes(q));
- $('#items').innerHTML=VIS.length?VIS.map((c,i)=>{const l=left(c),pct=c.exp?Math.max(0,Math.min(100,l/c.days*100)):100;
-  return`<div class="cfg${c.on?'':' off'}" data-i="${i}"><div class="top"><b>${esc(c.name)}<span class="badge">${PN[c.p]}</span></b><span class="badge ${l>0&&c.on?'ok':'x'}">${l<=0?'منقضی':c.on?'فعال':'غیرفعال'}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${l===Infinity?'♾ بدون انقضا':l>0?l+' روز مانده':'پایان یافته'} • مصرف ${c.used||0}/${c.gb?c.gb+' GB':'♾'} • ${c.dev?c.dev+' دستگاه':'♾ دستگاه'}</div><div class="lk" title="کپی لینک ساب">${esc(subOf(c).slice(0,48))}…</div><div class="acts"><button class="btn sm" data-a="qr">QR</button><button class="btn sm gh" data-a="cp">کپی کانفیگ</button><button class="btn sm gh" data-a="sub">🔗 لینک ساب</button><button class="btn sm gh" data-a="ed">✏️ ویرایش</button><button class="btn sm gh" data-a="rn">♻️ تمدید</button><button class="btn sm gh" data-a="tg">${c.on?'⏸ غیرفعال':'▶ فعال'}</button><button class="btn sm rd" data-a="rm">🗑 حذف</button></div></div>`}).join(''):'<p class="s" style="margin-top:14px">'+((D.cfgs||[]).length?'موردی پیدا نشد.':'هنوز کانفیگی نساخته‌اید.')+'</p>'}
+function renderList(){const q=$('#q').value.toLowerCase();VIS=D.cfgs.filter(c=>c.name.toLowerCase().includes(q));
+ $('#items').innerHTML=VIS.length?VIS.map((c,i)=>{const l=left(c),pct=c.exp?Math.max(0,Math.min(100,l/c.days*100)):100,ex=c.gb&&c.used>=c.gb;
+  return`<div class="cfg${c.on?'':' off'}" data-i="${i}"><div class="top"><b>${esc(c.name)}<span class="badge">${PN[c.p]}</span></b><span class="badge ${l>0&&c.on&&!ex?'ok':'x'}">${l<=0?'منقضی':ex?'حجم تمام':c.on?'فعال':'غیرفعال'}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${l===Infinity?'♾ بدون انقضا':l>0?l+' روز مانده':'پایان یافته'} • مصرف ${c.used}/${c.gb?c.gb+' GB':'♾'} • ${c.dev?c.dev+' دستگاه':'♾ دستگاه'}</div><div class="lk" title="کپی لینک ساب">${esc(c.sub)}</div><div class="acts"><button class="btn sm" data-a="qr">QR</button><button class="btn sm gh" data-a="cp">کپی کانفیگ</button><button class="btn sm gh" data-a="sub">🔗 لینک ساب</button><button class="btn sm gh" data-a="ed">✏️ ویرایش</button><button class="btn sm gh" data-a="rn">♻️ تمدید</button><button class="btn sm gh" data-a="tg">${c.on?'⏸ غیرفعال':'▶ فعال'}</button><button class="btn sm rd" data-a="rm">🗑 حذف</button></div></div>`}).join(''):'<p class="s" style="margin-top:14px">'+(D.cfgs.length?'موردی پیدا نشد.':'هنوز کانفیگی نساخته‌اید.')+'</p>'}
 function render(){if(!$('#dash').classList.contains('hide'))renderDash();if(!$('#list').classList.contains('hide'))renderList()}
+async function act(m,u,b,msg){try{const r=await api(m,u,b);D.cfgs=r.cfgs;render();if(msg)toast(msg)}catch(e){toast(e.message)}}
 $('#items').onclick=e=>{const bt=e.target.closest('button,.lk'),cf=bt&&bt.closest('.cfg'),c=cf&&VIS[+cf.dataset.i];if(!c)return;const a=bt.dataset.a||'sub';
- if(a==='qr')qr(c);else if(a==='cp')cp(c.link);else if(a==='sub')cp(subOf(c));else if(a==='ed')openEdit(c);
- else if(a==='rn'){const n=Date.now(),d=c.days||30;if(c.exp){if(c.exp<n){c.exp=n+d*864e5;c.days=d}else{c.exp+=d*864e5;c.days+=d}}c.used=0;save();render();toast('تمدید شد و مصرف صفر شد ✓')}
- else if(a==='tg'){c.on=!c.on;save();render()}
- else if(a==='rm'){D.cfgs.splice(D.cfgs.indexOf(c),1);save();render();toast('حذف شد ✓')}};
+ if(a==='qr')qr(c);else if(a==='cp')cp(c.link);else if(a==='sub')cp(c.sub);else if(a==='ed')openEdit(c);
+ else if(a==='rn')act('POST','/api/configs/'+c.id+'/renew',null,'تمدید شد و مصرف صفر شد ✓');
+ else if(a==='tg')act('PUT','/api/configs/'+c.id,{on:!c.on});
+ else if(a==='rm')act('DELETE','/api/configs/'+c.id,null,'حذف شد ✓')};
 function openEdit(c){E={c,ch:{},t:{}};const b=$('#ebody');
  if(!b.children.length)['#proto','.chips[data-k=days]','.chips[data-k=gb]','.chips[data-k=dev]'].forEach(q=>{const o=$('#new '+q),n=o.cloneNode(true);n.removeAttribute('id');if(q==='#proto')n.dataset.k='p';else{const lb=o.previousElementSibling;if(lb&&lb.tagName==='LABEL')b.appendChild(lb.cloneNode(true))}b.appendChild(n)});
  $('#en').value=c.name.replace(/^KING \| /,'');
@@ -234,15 +173,13 @@ $('#edt').onclick=e=>{if(!E)return;const t=e.target.closest('[data-t]');if(t){t.
  const d=e.target.closest('[data-v]');if(!d)return;const g=d.parentElement,k=g.dataset.k;if(!k)return;E.ch[k]=k==='p'?d.dataset.v:+d.dataset.v;[...g.children].forEach(x=>x.classList.toggle('on',x===d))};
 $('#edice').onclick=()=>{$('#en').value=rs()};
 $('#ec').onclick=()=>$('#edt').classList.add('hide');
-$('#ey').onclick=()=>{const c=E.c,h=E.ch,n=$('#en').value.trim();if(n)c.name=pf(n);if('p' in h)c.p=h.p;if('days' in h){c.days=h.days;c.exp=h.days?Date.now()+h.days*864e5:0}if('gb' in h)c.gb=h.gb;if('dev' in h)c.dev=h.dev;if(E.t.u)c.id=crypto.randomUUID();if(E.t.z)c.used=0;c.link=build(c);save();render();$('#edt').classList.add('hide');toast('ذخیره شد ✓')};
-let qt;$('#q').oninput=()=>{clearTimeout(qt);qt=setTimeout(renderList,120)};
-if(D.pw)show();else $('#auth').classList.remove('hide');$('#cps').onclick=()=>cp($('#subt').value);$('#dls').onclick=()=>dl('king-sub.txt',$('#subt').value);
-$('#cpall').onclick=()=>cp((D.cfgs||[]).filter(c=>c.on&&left(c)>0).map(c=>c.link).join('\n'));
-$('#chp').onclick=async()=>{const e=$('#serr'),n=$('#np').value;if(await hash($('#op').value)!==D.pw)return e.textContent='رمز فعلی اشتباه است';if(n.length<6)return e.textContent='رمز جدید کوتاه است';D.pw=await hash(n);save();e.textContent='';$('#op').value=$('#np').value='';toast('رمز تغییر کرد ✓')};
-
-
-
-$('#rst').onclick=async()=>{if(await ask('همه کانفیگ‌ها حذف شود؟')){D.cfgs=[];save();render()}};
+$('#ey').onclick=()=>{const h=E.ch,b={},n=$('#en').value.trim();if(n)b.name=n;if('p' in h)b.p=h.p;if('days' in h)b.days=h.days;if('gb' in h)b.gb=h.gb;if('dev' in h)b.dev=h.dev;if(E.t.u)b.newUuid=1;if(E.t.z)b.resetUsage=1;$('#edt').classList.add('hide');act('PUT','/api/configs/'+E.c.id,b,'ذخیره شد ✓')};
+let qt;$('#q').oninput=()=>{clearTimeout(qt);qt=setTimeout(render,120)};
+$('#cpm').onclick=()=>cp(D.master);
+$('#chp').onclick=async()=>{const e=$('#serr');e.textContent='';try{await api('POST','/api/password',{old:$('#op').value,new:$('#np').value});$('#op').value=$('#np').value='';toast('رمز تغییر کرد ✓')}catch(x){e.textContent=x.message}};
+$('#rst').onclick=async()=>{if(await ask('همه کانفیگ‌ها حذف شود؟'))act('DELETE','/api/configs',null,'همه حذف شدند')};
+setInterval(async()=>{if(document.hidden||$('#app').classList.contains('hide'))return;try{const [c,s]=await Promise.all([api('GET','/api/configs'),api('GET','/api/state')]);D.cfgs=c.cfgs;info(s);render()}catch(e){}},20000);
+boot();
 </script>
 </body>
 </html>
