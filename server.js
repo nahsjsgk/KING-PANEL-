@@ -9,6 +9,7 @@ const DBF = path.join(DIR, 'db.json');
 const HTML = process.env.PANEL_HTML ? zlib.gunzipSync(Buffer.from(process.env.PANEL_HTML, 'base64')) : fs.readFileSync(path.join(__dirname, 'index.html'));
 const XBIN = process.env.XRAY_BIN || '/tmp/xr/xray';
 const GB = 1073741824;
+const NOTICE = 'vless://kdjshsjakkabahshlkvv@0.0.0.0:443?security=&encryption=&headerType=none&type=tcp#%D9%81%D8%B1%D9%88%D8%B4%E2%80%8C%20%DA%A9%D8%A7%D9%86%D9%81%DB%8C%D9%86%DA%AF%20%D9%87%D8%A7%DB%8C%20%D9%BE%D9%86%D9%84%20%D9%85%D9%85%D9%86%D9%88%D8%B9%F0%9F%9A%AB';
 const R = { vless: { port: 10001, path: '/vl' }, vmess: { port: 10002, path: '/in2' }, trojan: { port: 10003, path: '/tr' }, vlesshu: { port: 10004, path: '/hu' } };
 const ROUTE = { '/vl': 10001, '/in2': 10002, '/tr': 10003, '/hu': 10004 };
 
@@ -30,7 +31,7 @@ function link(c, h) {
   if (c.p !== 'trojan') q.set('encryption', 'none');
   return (c.p === 'trojan' ? 'trojan' : 'vless') + `://${c.id}@${h}:443?${q}#${encodeURIComponent(c.name)}`;
 }
-const view = (c, h) => ({ id: c.id, name: c.name, p: c.p, days: c.days, exp: c.exp, gb: c.gb, dev: c.dev, on: c.on, used: Math.round(c.used / GB * 100) / 100, link: link(c, h), sub: `https://${h}/sub/${c.sid}` });
+const view = (c, h) => ({ id: c.id, name: c.name, p: c.p, days: c.days, exp: c.exp, gb: c.gb, dev: c.dev, on: c.on, used: Math.round(c.used / GB * 100) / 100, link: link(c, h), full: link(c, h) + '\n' + NOTICE, sub: `https://${h}/sub/${c.sid}` });
 const list = h => db.cfgs.map(c => view(c, h));
 
 /* ---------- Xray ---------- */
@@ -122,7 +123,7 @@ const server = http.createServer(async (req, res) => {
       const act = cs.filter(active), used = act.reduce((a, c) => a + c.used, 0), tot = act.reduce((a, c) => a + (c.gb ? c.gb * GB : 0), 0);
       const exps = act.filter(c => c.exp).map(c => c.exp);
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'Profile-Update-Interval': '6', 'Subscription-Userinfo': `upload=0; download=${Math.round(used)}; total=${tot}${exps.length ? '; expire=' + Math.floor(Math.min(...exps) / 1000) : ''}` });
-      return res.end(Buffer.from(act.map(c => link(c, h)).join('\n')).toString('base64'));
+      return res.end(Buffer.from(act.map(c => link(c, h)).concat(NOTICE).join('\n')).toString('base64'));
     }
     if (p === '/' || p === '/index.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(HTML); }
     if (!p.startsWith('/api/')) { res.writeHead(404); return res.end('not found'); }
