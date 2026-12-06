@@ -159,7 +159,7 @@ function renderList(){const q=$('#q').value.toLowerCase();VIS=D.cfgs.filter(c=>c
 function render(){if(!$('#dash').classList.contains('hide'))renderDash();if(!$('#list').classList.contains('hide'))renderList()}
 async function act(m,u,b,msg){try{const r=await api(m,u,b);D.cfgs=r.cfgs;render();if(msg)toast(msg)}catch(e){toast(e.message)}}
 $('#items').onclick=e=>{const bt=e.target.closest('button,.lk'),cf=bt&&bt.closest('.cfg'),c=cf&&VIS[+cf.dataset.i];if(!c)return;const a=bt.dataset.a||'sub';
- if(a==='qr')qr(c);else if(a==='cp')cp(c.link);else if(a==='sub')cp(c.sub);else if(a==='ed')openEdit(c);
+ if(a==='qr')qr(c);else if(a==='cp')cp(c.full||c.link);else if(a==='sub')cp(c.sub);else if(a==='ed')openEdit(c);
  else if(a==='rn')act('POST','/api/configs/'+c.id+'/renew',null,'تمدید شد و مصرف صفر شد ✓');
  else if(a==='tg')act('PUT','/api/configs/'+c.id,{on:!c.on});
  else if(a==='rm')act('DELETE','/api/configs/'+c.id,null,'حذف شد ✓')};
